@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-charcoal: #1F1710;
+    --color-cream: #FAF3E7;
+    --color-ember: #B8441F;
+    --color-gold: #C9972B;
+    --color-olive: #6B7A4F;
+  }
+
+  body {
+    @apply bg-cream text-charcoal;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* Reusable button base — extend with variant classes */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-body font-medium text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-ember text-cream hover:bg-ember-light focus:ring-ember;
+  }
+
+  .btn-secondary {
+    @apply btn bg-transparent border-2 border-cream text-cream hover:bg-cream hover:text-charcoal focus:ring-cream;
+  }
+
+  /* Outline variant for light/cream backgrounds — btn-secondary is tuned for dark hero overlays */
+  .btn-outline {
+    @apply btn bg-transparent border-2 border-charcoal text-charcoal hover:bg-charcoal hover:text-cream focus:ring-charcoal;
+  }
+
+  .btn-dark {
+    @apply btn bg-charcoal text-cream hover:bg-charcoal-light focus:ring-charcoal;
+  }
+
+  /* Card base */
+  .card {
+    @apply bg-white rounded-2xl shadow-sm overflow-hidden transition-shadow duration-200 hover:shadow-md;
+  }
+
+  /* Input base */
+  .input {
+    @apply w-full px-4 py-3 rounded-xl border border-cream-dark bg-white text-charcoal placeholder-charcoal/40 focus:outline-none focus:ring-2 focus:ring-ember focus:border-transparent transition-all duration-200;
+  }
+
+  .input-error {
+    @apply border-red-400 focus:ring-red-400;
+  }
+
+  /* Section padding */
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* react-day-picker theming */
+.rdp-root {
+  --rdp-accent-color: #B8441F;
+  --rdp-accent-background-color: #B8441F1a;
+  --rdp-today-color: #B8441F;
+  --rdp-day-height: 2.5rem;
+  --rdp-day-width: 2.5rem;
+  --rdp-selected-border: 2px solid #B8441F;
+  font-family: 'Inter', sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Hide scrollbar but keep scroll */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
