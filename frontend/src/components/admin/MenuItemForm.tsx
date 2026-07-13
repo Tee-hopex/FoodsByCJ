@@ -4,6 +4,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { useCategories } from '@/hooks/useMenu';
 import { MenuItemInput } from '@/hooks/admin/useAdminMenu';
 import { MenuItem } from '@/types';
+import ImageUploader from './ImageUploader';
 
 const DIETARY_OPTIONS = ['vegetarian', 'vegan', 'gluten-free', 'spicy'];
 
@@ -60,9 +61,10 @@ export default function MenuItemForm({ item, onSubmit, isSubmitting }: Props) {
   const [showIncludes, setShowIncludes] = useState(!!item?.includes && item.includes.length > 0);
   const [showAddOns, setShowAddOns] = useState(!!item?.addOns && item.addOns.length > 0);
 
-  const { register, control, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
+  const { register, control, handleSubmit, reset, watch, setValue, formState: { errors } } = useForm<FormValues>({
     defaultValues: toFormValues(item),
   });
+  const image = watch('image');
 
   useEffect(() => {
     reset(toFormValues(item));
@@ -127,20 +129,26 @@ export default function MenuItemForm({ item, onSubmit, isSubmitting }: Props) {
         {errors.description && <p className="text-red-500 text-xs mt-1">Description is required.</p>}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm font-medium text-charcoal mb-1.5">Category</label>
-          <select className="input" {...register('category', { required: true })}>
-            <option value="">Select...</option>
-            {categories?.map((c) => (
-              <option key={c._id} value={c._id}>{c.name}</option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-charcoal mb-1.5">Image URL</label>
-          <input className="input" placeholder="https://..." {...register('image', { required: true })} />
-        </div>
+      <div>
+        <label className="block text-sm font-medium text-charcoal mb-1.5">Category</label>
+        <select className="input" {...register('category', { required: true })}>
+          <option value="">Select...</option>
+          {categories?.map((c) => (
+            <option key={c._id} value={c._id}>{c.name}</option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <ImageUploader
+          images={image ? [image] : []}
+          onChange={(urls) => setValue('image', urls[0] ?? '', { shouldValidate: true })}
+          folder="menu"
+          maxImages={1}
+          label="Item Image"
+        />
+        <input type="hidden" {...register('image', { required: true })} />
+        {errors.image && <p className="text-red-500 text-xs mt-1">An image is required.</p>}
       </div>
 
       <div>

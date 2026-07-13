@@ -21,6 +21,8 @@ const AdminBookingsPage = lazy(() => import('@/pages/admin/BookingsPage'));
 const AdminMenuPage = lazy(() => import('@/pages/admin/MenuPage'));
 const AdminCategoriesPage = lazy(() => import('@/pages/admin/CategoriesPage'));
 const AdminTestimonialsPage = lazy(() => import('@/pages/admin/TestimonialsPage'));
+const AdminGalleryPage = lazy(() => import('@/pages/admin/GalleryPage'));
+const AdminSettingsPage = lazy(() => import('@/pages/admin/SettingsPage'));
 
 export default function App() {
   const location = useLocation();
@@ -49,6 +51,8 @@ export default function App() {
               <Route path="menu" element={<AdminMenuPage />} />
               <Route path="categories" element={<AdminCategoriesPage />} />
               <Route path="testimonials" element={<AdminTestimonialsPage />} />
+              <Route path="gallery" element={<AdminGalleryPage />} />
+              <Route path="settings" element={<AdminSettingsPage />} />
             </Route>
           </Route>
         </Route>

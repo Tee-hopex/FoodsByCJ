@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Music2, Mail, Phone, MapPin } from 'lucide-react';
 import Logo from '@/components/ui/Logo';
-import { CONTACT } from '@/lib/contact';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 
 export default function Footer() {
+  const { data: settings } = useSiteSettings();
+
   return (
     <footer className="bg-charcoal text-cream/80">
       <div className="container-custom py-14 md:py-20">
@@ -20,7 +22,7 @@ export default function Footer() {
             </p>
             <div className="flex gap-3">
               <a
-                href={CONTACT.instagram}
+                href={settings?.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-full bg-cream/10 hover:bg-ember/40 transition-colors"
@@ -29,7 +31,7 @@ export default function Footer() {
                 <Instagram className="h-4 w-4" />
               </a>
               <a
-                href={CONTACT.tiktok}
+                href={settings?.tiktokUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-full bg-cream/10 hover:bg-ember/40 transition-colors"
@@ -66,19 +68,19 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-sm">
                 <Phone className="h-4 w-4 text-gold shrink-0" />
-                <a href={`tel:${CONTACT.phoneTel}`} className="hover:text-gold transition-colors">
-                  {CONTACT.phoneDisplay}
+                <a href={`tel:+${settings?.whatsappNumber}`} className="hover:text-gold transition-colors">
+                  {settings?.phone}
                 </a>
               </li>
               <li className="flex items-center gap-2 text-sm">
                 <Mail className="h-4 w-4 text-gold shrink-0" />
-                <a href={`mailto:${CONTACT.email}`} className="hover:text-gold transition-colors">
-                  {CONTACT.email}
+                <a href={`mailto:${settings?.email}`} className="hover:text-gold transition-colors">
+                  {settings?.email}
                 </a>
               </li>
               <li className="flex items-start gap-2 text-sm">
                 <MapPin className="h-4 w-4 text-gold shrink-0 mt-0.5" />
-                <span>{CONTACT.location}</span>
+                <span>{settings?.location}</span>
               </li>
             </ul>
           </div>

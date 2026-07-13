@@ -10,6 +10,7 @@ import {
 } from '@/hooks/admin/useAdminTestimonials';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import Modal from '@/components/admin/Modal';
+import ImageUploader from '@/components/admin/ImageUploader';
 import { Testimonial } from '@/types';
 
 function TestimonialForm({
@@ -21,15 +22,17 @@ function TestimonialForm({
   onSubmit: (input: TestimonialInput) => void;
   isSubmitting: boolean;
 }) {
-  const { register, handleSubmit, reset } = useForm<TestimonialInput>({
+  const { register, handleSubmit, reset, watch, setValue } = useForm<TestimonialInput>({
     defaultValues: {
       authorName: testimonial?.authorName ?? '',
       eventType: testimonial?.eventType ?? '',
       rating: testimonial?.rating ?? 5,
       quote: testimonial?.quote ?? '',
+      image: testimonial?.image ?? '',
       isFeatured: testimonial?.isFeatured ?? false,
     },
   });
+  const image = watch('image');
 
   useEffect(() => {
     reset({
@@ -37,6 +40,7 @@ function TestimonialForm({
       eventType: testimonial?.eventType ?? '',
       rating: testimonial?.rating ?? 5,
       quote: testimonial?.quote ?? '',
+      image: testimonial?.image ?? '',
       isFeatured: testimonial?.isFeatured ?? false,
     });
   }, [testimonial, reset]);
@@ -47,6 +51,13 @@ function TestimonialForm({
         <label className="block text-sm font-medium text-charcoal mb-1.5">Customer Name</label>
         <input className="input" {...register('authorName', { required: true })} />
       </div>
+      <ImageUploader
+        images={image ? [image] : []}
+        onChange={(urls) => setValue('image', urls[0] ?? '')}
+        folder="testimonials"
+        maxImages={1}
+        label="Customer Photo (optional)"
+      />
       <div>
         <label className="block text-sm font-medium text-charcoal mb-1.5">Context (optional)</label>
         <input className="input" placeholder="e.g. Wedding, Craving Box order" {...register('eventType')} />

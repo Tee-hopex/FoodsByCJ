@@ -1,11 +1,15 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 
 const STORY_IMAGE =
   'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80';
 
 export default function BrandStoryTeaser() {
+  const { data: settings } = useSiteSettings();
+  const paragraphs = (settings?.brandStoryText ?? '').split('\n\n').filter(Boolean);
+
   return (
     <section className="section bg-cream">
       <div className="container-custom grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -37,18 +41,13 @@ export default function BrandStoryTeaser() {
             Our Story
           </span>
           <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-charcoal mb-6 text-balance">
-            Every meal tells a story.
+            {settings?.brandStoryHeading}
           </h2>
-          <p className="text-charcoal/70 leading-relaxed mb-4">
-            What started as a passion for creating delicious homemade meals and snacks has grown
-            into a brand dedicated to serving quality food made with love. We specialize in
-            freshly baked treats, tasty snacks, and homemade delights.
-          </p>
-          <p className="text-charcoal/70 leading-relaxed mb-8">
-            Every product is prepared with carefully selected ingredients and the highest
-            standards of hygiene — crafted to deliver great taste, freshness, and satisfaction in
-            every order.
-          </p>
+          {paragraphs.map((p, i) => (
+            <p key={i} className={`text-charcoal/70 leading-relaxed ${i === paragraphs.length - 1 ? 'mb-8' : 'mb-4'}`}>
+              {p}
+            </p>
+          ))}
           <Link
             to="/about"
             className="inline-flex items-center gap-2 font-body font-semibold text-sm text-ember hover:text-ember-dark transition-colors"

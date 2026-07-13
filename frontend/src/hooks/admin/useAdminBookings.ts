@@ -40,3 +40,18 @@ export function useUpdateBookingStatus() {
     onError: (e: Error) => toast.error(e.message),
   });
 }
+
+export function useUpdateBookingNotes() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, adminNotes }: { id: string; adminNotes: string }) => {
+      const { data } = await adminApi.patch<ApiResponse<Booking>>(`/bookings/${id}/notes`, { adminNotes });
+      return data.data!;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['admin', 'bookings'] });
+      toast.success('Notes saved.');
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+}

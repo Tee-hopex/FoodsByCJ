@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import {
-  LayoutDashboard, CalendarCheck, UtensilsCrossed, Tag, Star,
+  LayoutDashboard, CalendarCheck, UtensilsCrossed, Tag, Star, Image, Settings,
   LogOut, Menu, ChevronRight,
 } from 'lucide-react';
 import { useAdminStore } from '@/store/adminStore';
@@ -13,6 +13,8 @@ const navItems = [
   { to: '/admin/menu', icon: UtensilsCrossed, label: 'Menu' },
   { to: '/admin/categories', icon: Tag, label: 'Categories' },
   { to: '/admin/testimonials', icon: Star, label: 'Testimonials' },
+  { to: '/admin/gallery', icon: Image, label: 'Gallery' },
+  { to: '/admin/settings', icon: Settings, label: 'Settings' },
 ];
 
 export default function AdminLayout() {

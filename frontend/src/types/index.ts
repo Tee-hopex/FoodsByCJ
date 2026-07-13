@@ -101,7 +101,38 @@ export interface Booking {
   phone: string;
   message?: string;
   status: BookingStatus;
+  adminNotes?: string;
   emailConfirmationSent: boolean;
   createdAt: string;
   updatedAt: string;
+}
+
+// ── Site Settings ──────────────────────────────────────────────────────────
+export interface SiteSettings {
+  phone: string;
+  whatsappNumber: string;
+  email: string;
+  instagramHandle: string;
+  instagramUrl: string;
+  tiktokHandle: string;
+  tiktokUrl: string;
+  location: string;
+  bankName: string;
+  bankAccountName: string;
+  bankAccountNumber: string;
+  heroHeadline: string;
+  heroSubtext: string;
+  heroTagline: string;
+  brandStoryHeading: string;
+  brandStoryText: string;
+}
+
+// ── Gallery ────────────────────────────────────────────────────────────────
+export interface GalleryImage {
+  _id: string;
+  image: string;
+  publicId?: string;
+  caption?: string;
+  category?: string;
+  order: number;
 }

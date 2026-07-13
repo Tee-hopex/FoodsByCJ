@@ -1,12 +1,14 @@
 import { motion } from 'framer-motion';
-import { CONTACT } from '@/lib/contact';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 
 const MESSAGE = encodeURIComponent("Hi! I'd like to enquire about ordering from FoodsbyCJ.");
 
 export default function WhatsAppButton() {
+  const { data: settings } = useSiteSettings();
+
   return (
     <motion.a
-      href={`https://wa.me/${CONTACT.whatsappNumber}?text=${MESSAGE}`}
+      href={`https://wa.me/${settings?.whatsappNumber}?text=${MESSAGE}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

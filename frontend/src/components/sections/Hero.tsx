@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 
 const HERO_IMAGE =
   'https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?auto=format&fit=crop&w=1800&q=80';
 
 export default function Hero() {
+  const { data: settings } = useSiteSettings();
+
   return (
     <section className="relative h-screen min-h-[640px] flex items-center overflow-hidden">
       {/* Background image with slow Ken Burns zoom */}
@@ -35,12 +38,11 @@ export default function Hero() {
             Homemade Treats &amp; Full Meals
           </span>
           <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-cream leading-[1.05] mb-3 text-balance">
-            Every bite, made with love.
+            {settings?.heroHeadline}
           </h1>
-          <p className="font-script text-3xl md:text-4xl text-gold mb-6">A little spice, a lot of love.</p>
+          <p className="font-script text-3xl md:text-4xl text-gold mb-6">{settings?.heroTagline}</p>
           <p className="text-cream/80 text-base md:text-lg leading-relaxed mb-10 max-w-lg">
-            Craving Boxes, banana bread, chin chin, pancakes, and full Nigerian meals — freshly
-            made in Benin City and ready for pickup, delivery, or your next event.
+            {settings?.heroSubtext}
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link to="/menu" className="btn-primary text-sm px-7 py-3.5">

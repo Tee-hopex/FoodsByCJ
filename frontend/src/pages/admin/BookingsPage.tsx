@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { MessageCircle, ChevronDown } from 'lucide-react';
-import { useAdminBookings, useUpdateBookingStatus } from '@/hooks/admin/useAdminBookings';
+import { MessageCircle, ChevronDown, Save } from 'lucide-react';
+import { useAdminBookings, useUpdateBookingStatus, useUpdateBookingNotes } from '@/hooks/admin/useAdminBookings';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import BookingStatusBadge from '@/components/admin/BookingStatusBadge';
 import { Booking, BookingStatus, MenuItem } from '@/types';
@@ -35,7 +35,10 @@ const EVENT_TYPE_LABELS: Record<string, string> = {
 
 function BookingRow({ booking }: { booking: Booking }) {
   const [expanded, setExpanded] = useState(false);
+  const [notes, setNotes] = useState(booking.adminNotes ?? '');
   const { mutate: updateStatus, isPending } = useUpdateBookingStatus();
+  const { mutate: saveNotes, isPending: isSavingNotes } = useUpdateBookingNotes();
+  const notesDirty = notes !== (booking.adminNotes ?? '');
 
   const nextStatuses = NEXT_STATUSES[booking.status] ?? [];
   const phone = booking.phone.replace(/\D/g, '');
@@ -124,6 +127,26 @@ function BookingRow({ booking }: { booking: Booking }) {
               {packageName && <p>Interested in: <span className="text-charcoal">{packageName}</span></p>}
               {booking.message && <p>Note: <span className="text-charcoal">{booking.message}</span></p>}
               <p>Confirmation email: <span className="text-charcoal">{booking.emailConfirmationSent ? 'Sent' : 'Not sent'}</span></p>
+
+              <div className="pt-2">
+                <label className="block text-charcoal/70 font-medium mb-1">Internal notes (not visible to customer)</label>
+                <textarea
+                  rows={2}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="e.g. Called, awaiting deposit confirmation..."
+                  className="w-full text-xs rounded-lg border border-cream-dark px-3 py-2 bg-white text-charcoal focus:outline-none focus:ring-1 focus:ring-ember resize-none"
+                />
+                <button
+                  type="button"
+                  disabled={!notesDirty || isSavingNotes}
+                  onClick={() => saveNotes({ id: booking._id, adminNotes: notes })}
+                  className="mt-1.5 flex items-center gap-1.5 text-xs text-ember hover:text-ember-dark disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  <Save className="h-3 w-3" />
+                  {isSavingNotes ? 'Saving...' : 'Save Notes'}
+                </button>
+              </div>
             </div>
           </td>
         </tr>
