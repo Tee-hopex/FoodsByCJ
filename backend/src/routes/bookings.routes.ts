@@ -1,6 +1,12 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
-import { createBooking, getBookingByRef } from '../controllers/bookings.controller';
+import {
+  createBooking,
+  getBookingByRef,
+  getBookings,
+  updateBookingStatus,
+} from '../controllers/bookings.controller';
+import { requireAuth } from '../middleware/auth';
 
 const router = Router();
 
@@ -13,7 +19,12 @@ const bookingLimiter = rateLimit({
   message: { success: false, error: 'Too many booking attempts. Please try again later.' },
 });
 
+// Public
 router.post('/', bookingLimiter, createBooking);
 router.get('/:bookingRef', getBookingByRef);
+
+// Admin only
+router.get('/', requireAuth, getBookings);
+router.patch('/:id/status', requireAuth, updateBookingStatus);
 
 export default router;

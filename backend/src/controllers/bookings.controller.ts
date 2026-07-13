@@ -80,3 +80,67 @@ export async function getBookingByRef(
     next(error);
   }
 }
+
+// GET /api/bookings (admin)
+export async function getBookings(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    const page = Math.max(1, parseInt((req.query.page as string) || '1'));
+    const limit = Math.min(50, parseInt((req.query.limit as string) || '20'));
+    const status = req.query.status as string | undefined;
+
+    const filter: Record<string, unknown> = {};
+    if (status) filter.status = status;
+
+    const [bookings, total] = await Promise.all([
+      Booking.find(filter)
+        .populate('package', 'name')
+        .sort({ createdAt: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .select('-__v')
+        .lean(),
+      Booking.countDocuments(filter),
+    ]);
+
+    res.json({
+      success: true,
+      data: bookings,
+      pagination: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+// PATCH /api/bookings/:id/status (admin)
+export async function updateBookingStatus(
+  req: Request<{ id: string }>,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    const validStatuses = ['new', 'contacted', 'confirmed', 'completed', 'cancelled'];
+    const { status } = req.body as { status: string };
+    if (!validStatuses.includes(status)) {
+      res.status(400).json({ success: false, error: 'Invalid booking status.' });
+      return;
+    }
+    const booking = await Booking.findByIdAndUpdate(req.params.id, { status }, { new: true });
+    if (!booking) {
+      res.status(404).json({ success: false, error: 'Booking not found.' });
+      return;
+    }
+    res.json({ success: true, data: booking, message: `Status updated to "${status}".` });
+  } catch (error) {
+    next(error);
+  }
+}

@@ -9,6 +9,7 @@
 import 'dotenv/config';
 import mongoose from 'mongoose';
 import { connectDB } from './db';
+import { slugify } from './slugify';
 import { MenuCategory, MenuItem, Testimonial } from '../models';
 import type { IMenuItemVariant, IMenuItemAddOn } from '../models/MenuItem.model';
 
@@ -52,14 +53,6 @@ const CATEGORY_IMAGES: Record<string, string[]> = {
 function img(category: keyof typeof CATEGORY_IMAGES, i: number): string {
   const set = CATEGORY_IMAGES[category];
   return set[i % set.length];
-}
-
-function slugify(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(/[()&/]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
 }
 
 // Builds size/quantity-variant items (rice, pasta, soups, stews) sharing one price shape.
