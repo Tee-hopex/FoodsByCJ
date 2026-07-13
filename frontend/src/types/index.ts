@@ -6,6 +6,17 @@ export interface ApiResponse<T> {
   error?: string;
 }
 
+export interface PaginatedResponse<T> {
+  success: boolean;
+  data: T[];
+  pagination: {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  };
+}
+
 // ── Domain Types ───────────────────────────────────────────────────────────
 export interface Category {
   _id: string;
@@ -72,4 +83,25 @@ export interface BookingConfirmation {
   eventType: EventType;
   eventDate: string;
   status: string;
+}
+
+export type BookingStatus = 'new' | 'contacted' | 'confirmed' | 'completed' | 'cancelled';
+
+// ── Admin: full booking record ────────────────────────────────────────────
+export interface Booking {
+  _id: string;
+  bookingRef: string;
+  eventType: EventType;
+  eventDate: string;
+  guestCount: number;
+  location: string;
+  package?: MenuItem | string;
+  fullName: string;
+  email: string;
+  phone: string;
+  message?: string;
+  status: BookingStatus;
+  emailConfirmationSent: boolean;
+  createdAt: string;
+  updatedAt: string;
 }
