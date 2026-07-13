@@ -5,6 +5,7 @@ import {
   getBookingByRef,
   getBookings,
   updateBookingStatus,
+  updateBookingNotes,
 } from '../controllers/bookings.controller';
 import { requireAuth } from '../middleware/auth';
 
@@ -26,5 +27,6 @@ router.get('/:bookingRef', getBookingByRef);
 // Admin only
 router.get('/', requireAuth, getBookings);
 router.patch('/:id/status', requireAuth, updateBookingStatus);
+router.patch('/:id/notes', requireAuth, updateBookingNotes);
 
 export default router;

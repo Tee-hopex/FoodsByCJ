@@ -22,6 +22,7 @@ export interface IBooking {
   phone: string;
   message?: string;
   status: BookingStatus;
+  adminNotes?: string;
   emailConfirmationSent: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -50,6 +51,7 @@ const bookingSchema = new Schema<IBookingDocument>(
       enum: ['new', 'contacted', 'confirmed', 'completed', 'cancelled'],
       default: 'new',
     },
+    adminNotes: { type: String, trim: true },
     emailConfirmationSent: { type: Boolean, default: false },
   },
   { timestamps: true }

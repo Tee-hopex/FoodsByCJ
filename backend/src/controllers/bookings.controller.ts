@@ -144,3 +144,26 @@ export async function updateBookingStatus(
     next(error);
   }
 }
+
+// PATCH /api/bookings/:id/notes (admin)
+export async function updateBookingNotes(
+  req: Request<{ id: string }>,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    const { adminNotes } = req.body as { adminNotes: string };
+    const booking = await Booking.findByIdAndUpdate(
+      req.params.id,
+      { adminNotes: (adminNotes ?? '').trim() },
+      { new: true }
+    );
+    if (!booking) {
+      res.status(404).json({ success: false, error: 'Booking not found.' });
+      return;
+    }
+    res.json({ success: true, data: booking, message: 'Notes saved.' });
+  } catch (error) {
+    next(error);
+  }
+}
